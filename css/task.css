@@ -1,0 +1,223 @@
+/* =====================================================================
+   css/task.css
+   A task page: the title, the line of stops, the blocks, steps, notes,
+   boxes to write in, tick lists, tables, cards and key words.
+   ===================================================================== */
+/* ---------- task pages ---------- */
+.task{padding:40px 0 60px}
+.task-head{border-bottom:1px solid var(--track);padding-bottom:20px}
+.crumbs{font-size:14px;letter-spacing:.2em;color:var(--alt);margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 26px}
+.crumbs a{text-decoration:none}
+.task-head h1{font:700 clamp(38px,6vw,78px)/1.02 var(--f-display);letter-spacing:.09em;text-transform:uppercase;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;align-items:center}
+.chip{font-size:13px;padding:4px 10px;border:1px solid var(--track);color:var(--track);white-space:nowrap}
+.chip.of-stage{border-color:var(--alt);color:var(--alt)}
+.chip.new{background:var(--amber);border-color:var(--amber);color:var(--on-go);font-weight:700}
+.meta{font-size:13px;color:var(--dim);margin-left:6px}
+/* the stage as a line of stops: where this task is, and what comes before and after */
+.strip{display:flex;align-items:flex-start;margin:20px 0 6px}
+.strip-end{flex:none;height:68px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--dim);text-decoration:none;white-space:nowrap}
+a.strip-end:hover{color:var(--ink)}
+.strip-end.prev::after,.strip-end.next::before{content:"";border:9px solid transparent}
+.strip-end.prev::after{border-right:13px solid var(--track);border-left:0;margin-right:-1px}
+.strip-end.next::before{border-left:13px solid var(--track);border-right:0;margin-left:-1px}
+.strip-end.none::after,.strip-end.none::before{border:0;width:6px;height:18px;background:var(--track)}
+.strip ol{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);list-style:none;margin:0;padding:22px 0 0;position:relative}
+.strip ol::before{content:"";position:absolute;left:0;right:0;top:31px;height:6px;background:var(--track)}
+.strip li{margin:0;text-align:center;position:relative}
+.strip li a{display:block;text-decoration:none;color:var(--ink-2);padding:0 6px;font-size:14.5px;line-height:1.3;text-wrap:balance}
+.strip li a::before{content:"";display:block;position:relative;width:18px;height:18px;margin:3px auto 13px;border-radius:50%;background:var(--paper);border:4px solid var(--track)}
+.strip li.is-done a{color:var(--dim)}
+.strip li.is-done a::before{background:var(--track)}
+.strip li.is-now a{color:var(--ink);font-weight:700;font-size:16px}
+.strip li.is-now a::before{width:24px;height:24px;margin:0 auto 10px;background:var(--track);box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--track)}
+.strip li.is-now::before{content:"You are here";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font:12px/1 var(--f-code);letter-spacing:.12em;text-transform:uppercase;color:var(--alt);white-space:nowrap}
+.strip li a:hover{color:var(--alt)}
+/* a locked task on the strip (OPEN_UNTIL): pale, and not a link */
+.strip li .stop-locked{display:block;color:var(--dim);padding:0 6px;font-size:14.5px;line-height:1.3;text-wrap:balance;cursor:default}
+.strip li .stop-locked::before{content:"";display:block;position:relative;width:18px;height:18px;margin:3px auto 13px;border-radius:50%;background:var(--paper);border:4px solid color-mix(in srgb,var(--track) 38%,var(--paper))}
+.strip-end.is-locked{opacity:.55;cursor:default}
+@media (max-width:820px){
+  .strip-end span{display:none}
+  .strip li:not(.is-now) a span,.strip li .stop-locked span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* on a narrow screen the name of this task sits under the line, in the middle, so it can never stick out at the side */
+  .strip-end{height:40px}
+  .strip ol{padding:8px 0 62px}
+  .strip ol::before{top:17px}
+  .strip li{position:static}
+  .strip li.is-now::before{display:none}
+  .strip li.is-now a span{display:block;position:absolute;left:0;right:0;top:48px;text-align:center}
+  .strip li.is-now a span::before{content:"You are here";display:block;font:12px/1 var(--f-code);letter-spacing:.12em;text-transform:uppercase;color:var(--alt);margin-bottom:6px}
+}
+
+.block{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 30px;padding:24px 0 10px;border-bottom:1px solid var(--line)}
+.block > *{grid-column:2;min-width:0}
+.block > .blk-name{grid-column:1;grid-row:1;font:700 19px/1.15 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--track);margin:4px 0 8px;align-self:start}
+.block > .full{grid-column:1 / -1}
+.block h3{font:700 19px/1.2 var(--f-display);letter-spacing:.06em;margin-top:.5em}
+@media (max-width:820px){
+  .block{grid-template-columns:minmax(0,1fr)}
+  .block > *,.block > .blk-name{grid-column:1;grid-row:auto}
+}
+.steps{padding-left:0;list-style:none;counter-reset:st;margin:0 0 1em}
+.steps > li{counter-increment:st;position:relative;padding:3px 0 3px 46px;margin-bottom:8px;min-height:34px}
+.steps > li::before{content:counter(st);position:absolute;left:0;top:1px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--track);color:var(--track);display:grid;place-items:center;font:700 15px var(--f-code)}
+.callout{--behind:var(--card);border-left:4px solid var(--cc,var(--line-2));background:var(--card);padding:14px 18px;margin:0 0 1em}
+.callout > b:first-child{display:block;font:700 15px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--cc,var(--ink));margin-bottom:4px}
+.callout > :last-child{margin-bottom:0}
+.callout.tip{--cc:var(--ok)} .callout.careful{--cc:var(--warn)} .callout.public{--cc:var(--bad)}
+.callout.rule{--cc:var(--mark);border:3px solid var(--mark);padding:18px 22px}   /* the one rule that must not be missed: a red frame all round (Learn it with Copilot) */
+.callout.rule > b:first-child{font-size:18px}
+.callout.rule .slip-pair ul{margin:0;padding-left:1.2em}
+.callout.rule .rule-end{margin:14px 0 0;font-weight:600}   /* the friendly last words after the two lists */
+.callout .steps-head{margin:14px 0 4px}   /* a short heading just above a numbered list in a callout (the VS Code tip, Mission 03) */
+.in-red{color:var(--mark)}   /* a few words in red pen inside normal text (Use Copilot fairly: ask every lecturer) */
+.in-aqua{color:var(--track)}   /* a few words in the aqua of the track (the friendly heads-up in the first rule) */
+.prompt-head{margin:16px 0 6px}   /* the name of a prompt, before its code box (Learn it with Copilot: the steps and the three activities) */
+pre.code{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;font-size:16px;line-height:1.5;margin:0 0 1em;tab-size:2}
+pre.code code{background:none;padding:0;font-size:inherit;color:inherit}
+pre.code .hl{color:var(--amber)}
+pre.code .hl-red{color:var(--mark);font-weight:700}   /* a tag in red pen: one that is easy to miss (Lists, Links) */
+pre.code.marked,pre.code.softwrap{white-space:pre-wrap;overflow-wrap:anywhere}   /* code with red notes beside it (marked), or long lines in a narrow place (softwrap): it wraps on a phone, so the page never scrolls sideways */
+pre.code .pen-note{margin-left:14px}
+@media (max-width:600px){pre.code .pn-more{display:none}}   /* on a phone the red note keeps only its first words */
+pre.code.marked{max-width:none}   /* code with red notes may use the whole width, so a note stays beside its line (this wins over .read) */
+@media (max-width:1180px){   /* on a smaller screen each red note goes under its line, with an arrow that points up at it */
+  pre.code.marked .pen-note{width:100%;margin:2px 0 6px}
+  pre.code.marked .pen-note::before{width:16px;height:20px;clip-path:polygon(33% 100%,33% 44%,0 44%,50% 0,100% 44%,67% 44%,67% 100%)}
+}
+pre.code .cm{color:var(--dim)}
+pre.code.prompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.steps-head{margin:14px 0 8px}   /* a title over steps that repeat a walkthrough */
+.steps-head b{display:block;font:700 15px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--track)}
+details.shot{margin:10px 0 4px}   /* a screenshot behind a click, inside a step */
+details.shot figure{margin:8px 0 0}
+details.shot img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line-2);background:#fff}
+details.shot figcaption{font-size:15px;color:var(--ink-2);margin-top:8px}
+ol.shot-keys{margin:12px 0 0;padding-left:26px}
+ol.shot-keys li{margin-bottom:8px}
+ol.shot-keys li::marker{color:var(--mark);font-weight:700}
+li.pen-frame{list-style:none;margin:6px 0 12px -18px;padding:10px 14px;border:2.5px solid var(--mark);border-radius:8px}   /* the most important answer, in a red frame */
+li.pen-frame > b:first-child{color:var(--mark)}
+li.pen-frame .keys{display:block;margin-top:6px}
+details.steps-more{margin:10px 0 4px}   /* the full steps for a second file, inside a step */
+details.steps-more ol{margin:4px 0 0;padding-left:22px}
+details.steps-more li{margin-bottom:4px}   /* a prompt for an AI assistant: long lines wrap, nothing hides on the right */
+/* the name of the file, on a small tab above a piece of example code */
+.code-file{display:inline-block;justify-self:start;margin:0 0 -1px;padding:6px 12px 5px;background:var(--code-bg);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-top:2px solid var(--alt);font:700 13px/1.3 var(--f-code)}
+.code-file + pre.code{margin-top:0}
+/* code on the left, "In the browser" on the right */
+.codelook{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin:0 0 1em;border:1px solid var(--line)}
+.codelook > pre.code{margin:0;border:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.look{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--track);background:#fff}
+.look-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 14px;margin:0;padding:9px 14px;background:var(--card-2);color:var(--ink-2);font:13px/1.3 var(--f-code);text-transform:uppercase;letter-spacing:.1em}
+.look-tab{margin:-3px 0 -9px;padding:6px 12px 8px;background:#fff;color:#111;border-radius:7px 7px 0 0;font:13px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.look-page{flex:1;display:flex;background:#fff;min-height:60px}
+@media (max-width:760px){.codelook{grid-template-columns:minmax(0,1fr)}.look{border-left:0;border-top:1px solid var(--track)}}
+details.reveal{--behind:var(--card);background:var(--card);border:1px dashed var(--line-2);padding:12px 16px;margin:0 0 1em}
+details.reveal summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.reveal[open]{border-style:solid}
+details.reveal[open] summary{margin-bottom:8px}
+details.reveal > :last-child{margin-bottom:0}
+.field{display:grid;gap:5px;margin:0 0 14px}
+.field label,.field .lab{font-weight:700;font-size:17px;color:var(--ink)}
+.field .help{font-size:15px;color:var(--dim)}
+select.line{max-width:420px}
+textarea.notes,input.line,select.line{font:inherit;width:100%;border:1px solid var(--line-2);border-radius:0;padding:9px 12px;background:var(--code-bg);color:var(--ink)}
+textarea.notes:focus,input.line:focus,select.line:focus{border-color:var(--track)}
+textarea.notes{min-height:84px;resize:vertical}
+.ticks{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:6px}
+.ticks li{margin:0}
+.ticks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);padding:9px 12px;cursor:pointer}
+.ticks input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--cyan)}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:16px}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card-2);font:700 13px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+table.links{table-layout:fixed;min-width:640px}   /* lists of websites: the same three column widths in every table */
+table.links th:nth-child(1){width:23%} table.links th:nth-child(3){width:29%}
+table.gridnotes{min-width:680px}
+table.gridnotes textarea{min-height:76px;font:inherit;font-size:15px;width:100%;border:1px solid var(--line-2);padding:6px;resize:vertical;background:var(--code-bg);color:var(--ink)}
+/* Our notes for a table of boxes: the same rows and columns as the boxes (table.answergrid, Portfolio detectives).
+   On a phone each row of answers becomes a short list, and every answer shows the name of its column. */
+table.answergrid{font-size:15.5px;table-layout:fixed}
+table.answergrid thead th:first-child{width:24%}   /* as in the table of boxes above it; the three answer columns share the rest */
+table.answergrid td{line-height:1.45}
+table.answergrid .pick{color:var(--track)}
+table.answergrid .ui{white-space:nowrap}   /* a button name stays in one piece */
+table.answergrid .who-uses{display:block;margin-top:8px}   /* "It depends who is looking": a line of its own under the facts */
+@media (max-width:760px){
+  table.answergrid,table.answergrid tbody,table.answergrid tr,table.answergrid th,table.answergrid td{display:block;width:auto}
+  table.answergrid thead{display:none}
+  table.answergrid tr{border:1px solid var(--line);margin:0 0 12px}
+  table.answergrid th,table.answergrid td{border:0}
+  table.answergrid td{border-top:1px solid var(--line)}
+  table.answergrid td::before{content:attr(data-col);display:block;margin:0 0 3px;font:700 12px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--track)}
+}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 1em}
+.cards3.by3{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}   /* six cards: three in a row on a wide screen */
+.site{--behind:var(--card);background:var(--card);border-top:2px solid var(--track);padding:14px 18px 16px}
+/* a link that must not be missed: a red frame, and a red arrow drawn in front of the words. Use it as  <a class="arrow-link" href="…">  */
+.arrow-link{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:10px 18px 10px 14px;border:3px solid var(--mark);color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+.arrow-link::before{content:"";flex:none;width:34px;height:22px;background:var(--mark);clip-path:polygon(0 33%,56% 33%,56% 0,100% 50%,56% 100%,56% 67%,0 67%)}
+.arrow-link:hover{color:var(--ink);background:color-mix(in srgb,var(--mark) 18%,transparent)}
+/* a note in red pen, with an arrow that points left at the thing before it. Use it as  <span class="pen-note">words</span>  */
+.pen-note{display:inline-flex;align-items:center;gap:8px;margin-left:10px;vertical-align:middle;font:700 13px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--mark)}
+.pen-note::before{content:"";flex:none;width:26px;height:16px;background:currentColor;clip-path:polygon(100% 33%,44% 33%,44% 0,0 50%,44% 100%,44% 67%,100% 67%)}
+/* the same note with an arrow that points up. Under the tab of the small browser it says which thing is the title. */
+.pen-note.up::before{width:16px;height:22px;clip-path:polygon(33% 100%,33% 44%,0 44%,50% 0,100% 44%,67% 44%,67% 100%)}
+.look-tab{position:relative}
+.look-tab .pen-note{position:absolute;left:10px;top:calc(100% + 4px);margin:0;white-space:nowrap;color:#c4161c;z-index:1}
+.look-page.has-tabnote{padding-top:16px}
+table.tagrow code .hl{color:var(--amber);font-weight:700}
+table.tagrow th[scope="row"]{white-space:nowrap}
+/* a tag that must not be written: crossed out, in red pen */
+.no-tag{display:inline-block;margin-top:6px;color:var(--mark);font-weight:700;white-space:nowrap}
+.no-tag s{font-family:var(--f-code);text-decoration-thickness:2px;margin-right:4px}
+/* right and wrong code side by side in a callout (Lists: an <li> with no list); one above the other on a narrow screen */
+.slip-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:10px 0 12px}
+.slip-pair pre.code{margin:0;font-size:15px}
+.slip-pair .label{margin:0 0 4px;font:700 13px/1.3 var(--f-code);letter-spacing:.08em;text-transform:uppercase}
+.slip-pair .label.ok{color:var(--track)}
+.slip-pair .label.bad{color:var(--mark)}
+.site h3{margin:0 0 4px;font-size:18px}
+.site p{font-size:16px;margin:0 0 .6em}
+.site ul{font-size:16px;margin:0}
+.site .label{font-size:12.5px;color:var(--alt);margin:0 0 6px}
+.keywords{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;margin:0 0 1em}
+.keywords div{border-left:2px solid var(--track);padding-left:12px}
+.keywords dt{font-weight:700}
+.keywords dd{margin:0;font-size:16px}
+.keywords .kw-ex{display:block;margin:6px 0 2px;padding:6px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.45}   /* an example under a key word */
+.keywords .kw-way{display:block;margin-top:10px}   /* one more way of writing it, on a line of its own (margin, padding, border) */
+.frames{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:6px}
+.frames li{background:var(--card);border-left:2px solid var(--alt);padding:8px 14px;font-style:italic;margin:0}
+.filetree{font:15px/1.5 var(--f-code);background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);padding:12px 14px;margin:0 0 1em;overflow-x:auto;white-space:pre}
+.task-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:28px}
+.btn-done{font:700 15px/1.2 var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:17px 26px;border:0;background:none;color:var(--ok);cursor:pointer;--edge:var(--ok);--fill:var(--paper)}
+.btn-done:hover{--fill:color-mix(in srgb,var(--ok) 18%,var(--paper))}
+.btn-done[aria-pressed="true"]{--fill:var(--ok);color:#06131a}
+.pager{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- Learn it with Copilot: the three activities under "If you cannot explain the code" (Portfolio detectives) ---------- */
+.try-intro{margin:10px 0}
+details.reveal details.reveal{padding:10px 14px}   /* a part to open inside another one: a little less padding, so a phone keeps room for the code */
+details.reveal.try{border:1px solid var(--line-2);border-top:5px solid var(--mark);margin:22px 0 0}
+details.reveal.try > summary{color:var(--ink)}
+details.reveal.try > summary .act-num{display:inline-block;background:var(--track);color:var(--paper);font-weight:800;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;margin-right:6px;border-radius:3px}
+.wordbox{border:1px dashed var(--line-2);padding:8px 12px;margin:0 0 12px;line-height:1.8}
+.gaps p{line-height:2.2;margin:0 0 6px}
+input.gap{font:inherit;width:12ch;max-width:100%;padding:0 6px;margin:0 2px;border:0;border-bottom:2px solid var(--line-2);background:var(--paper);color:var(--ink)}
+input.gap:focus{outline:2px solid var(--track);outline-offset:1px}
+input.gap.is-right{border-bottom-color:var(--ok);background:var(--ok-bg)}
+input.gap.is-wrong{border-bottom-color:var(--bad);background:var(--bad-bg)}
+.gaps .btnrow{margin-top:10px}
+
+/* the fix in red pen, under the answer of a quiz (Bug hunt) */
+.q-why pre.code{font-weight:400;margin:8px 0 0}
+.q-why .fix-head{margin:10px 0 0}
+
+@media (max-width:600px){   /* on a phone the three activities use the room of the bullet too, so their code is not squeezed */
+  details.reveal details.reveal{padding:8px 10px}
+  details.reveal li > details.reveal,details.reveal li > .try-intro{margin-left:-1.3em}
+}
