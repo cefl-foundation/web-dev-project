@@ -13,3 +13,4 @@
 .q-opts button.is-right{border-color:var(--ok);background:var(--ok-bg);color:var(--ink);font-weight:700}
 .q-opts button.is-wrong{border-color:var(--bad);background:var(--bad-bg);text-decoration:line-through}
 .q-why{margin:10px 0 0;font-weight:700;color:var(--ink)}
+.q-why .q-more{display:block;margin-top:8px;font-weight:400}   /* an extra note after the answer, on its own line, in normal weight */

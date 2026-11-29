@@ -71,6 +71,9 @@ a.strip-end:hover{color:var(--ink)}
 .callout.rule .slip-pair ul{margin:0;padding-left:1.2em}
 .callout.rule .rule-end{margin:14px 0 0;font-weight:600}   /* the friendly last words after the two lists */
 .callout .steps-head{margin:14px 0 4px}   /* a short heading just above a numbered list in a callout (the VS Code tip, Mission 03) */
+.callout.gym-go{--cc:var(--track);border:3px solid var(--track);padding:18px 22px}   /* a box that has to stand out: the way to the Symbol gym, with short steps (How CSS works) */
+.callout.gym-go > b:first-child{font-size:18px}
+.callout.gym-go .btnrow{margin:14px 0 0}
 .in-red{color:var(--mark)}   /* a few words in red pen inside normal text (Use Copilot fairly: ask every lecturer) */
 .in-aqua{color:var(--track)}   /* a few words in the aqua of the track (the friendly heads-up in the first rule) */
 .prompt-head{margin:16px 0 6px}   /* the name of a prompt, before its code box (Learn it with Copilot: the steps and the three activities) */
@@ -106,6 +109,22 @@ details.steps-more li{margin-bottom:4px}   /* a prompt for an AI assistant: long
 /* the name of the file, on a small tab above a piece of example code */
 .code-file{display:inline-block;justify-self:start;margin:0 0 -1px;padding:6px 12px 5px;background:var(--code-bg);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-top:2px solid var(--alt);font:700 13px/1.3 var(--f-code)}
 .code-file + pre.code{margin-top:0}
+/* two files of one example in tabs, like the tabs of an editor (How CSS works). initCodeTabs() in js/playground.js makes them work */
+.code-tabs{margin:0 0 1em;border:1px solid var(--line)}
+.code-tabbar{display:flex;align-items:flex-end;padding:8px 8px 0;background:var(--card)}
+.code-tablist{display:flex;gap:2px}
+.code-tab{flex:none;font:700 14px var(--f-code);color:var(--dim);background:transparent;border:0;border-top:2px solid transparent;padding:8px 12px;cursor:pointer}
+.code-tab:hover{color:var(--ink)}
+.code-tab[aria-selected="true"]{background:var(--code-bg);color:var(--ink);border-top-color:var(--alt)}
+.code-tabbar > .pen-note{flex:0 1 auto;min-width:0;align-self:center;margin:0 0 0 12px}
+.code-pane > pre.code{margin:0;border:0}
+@media (max-width:600px){   /* on a phone the tabs share the width, and the red note sits above the second tab, pointing down at it */
+  .code-tabbar{flex-wrap:wrap}
+  .code-tablist{flex:1 1 100%}
+  .code-tab{flex:1 1 0}
+  .code-tabbar > .pen-note{order:-1;flex:1 1 100%;margin:0 0 6px;padding-left:calc(50% + 4px)}
+  .code-tabbar > .pen-note::before{width:16px;height:20px;clip-path:polygon(33% 0,67% 0,67% 56%,100% 56%,50% 100%,0 56%,33% 56%)}
+}
 /* code on the left, "In the browser" on the right */
 .codelook{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin:0 0 1em;border:1px solid var(--line)}
 .codelook > pre.code{margin:0;border:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -134,6 +153,8 @@ textarea.notes{min-height:84px;resize:vertical}
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:16px}
 th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 th{background:var(--card-2);font:700 13px/1.3 var(--f-display);letter-spacing:.12em;text-transform:uppercase}
+th code{text-transform:none;letter-spacing:0;font-size:14px}   /* code keeps its own small letters in a table heading (<link> and <a>, How CSS works) */
+@media (min-width:601px){td code.one-line{white-space:nowrap}}   /* a short example that should stay on one line in a wide table */
 table.links{table-layout:fixed;min-width:640px}   /* lists of websites: the same three column widths in every table */
 table.links th:nth-child(1){width:23%} table.links th:nth-child(3){width:29%}
 table.gridnotes{min-width:680px}

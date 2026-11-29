@@ -1370,14 +1370,23 @@ At the end, tell me how to show what I did, for example on GitHub, on LinkedIn o
         <li><code>src</code> is short for <b>source</b>: where the picture comes from. It says which file to show. <code>images/library.jpg</code> means “the file library.jpg in the folder images”.</li>
         <li><code>alt</code> is short for <b>alternative text</b>: words that take the place of the picture. They are for people who cannot see the picture, and the browser also shows them when the file does not load.</li>
         <li>The grey lines between <code>&lt;!--</code> and <code>--&gt;</code> (in red) are a <b>comment</b>. A comment is a note for the people who read your code: your classmates, your tutor or other developers. It is also a note for you in the future, so that you can remember what you wanted to do, and why. The browser does not show it on the page. Look at the picture “In the browser”: the joke is not there. Developers use comments to explain their code.</li>
-        <li>OK, that comment was a little bit of a joke. In real life, a comment is short and useful, especially when you work in a team. It tells the next developer what the code is for, who is working on it, or what still needs to be done. For example, in a team project:
-          <pre class="code softwrap"><code><span class="cm">&lt;!-- TODO (Leo): replace this placeholder with our team photo before launch.
+        <li>Okay. That comment above was a little bit of a joke. In real life, a comment is short and useful, especially when you work in a team. It tells the next developer what the code is for, who is working on it, or what still needs to be done. For example, in a team project:
+          <pre class="code softwrap"><code><span class="cm">&lt;!-- TODO (Tim): replace this placeholder with our team photo before launch.
      Keep the file under 200 KB, so that the page loads fast on phones. --&gt;</span>
 &lt;img src="images/library.jpg" alt="Tall shelves full of books in a library"&gt;
 
 <span class="cm">&lt;!-- Contact section, owned by Sana. Check with her before you change the links. --&gt;</span>
-&lt;h2&gt;Find us online&lt;/h2&gt;</code></pre>
-          <b>TODO</b> means “still to do”. Developers often add a name, so that everybody knows who will do it.</li>
+&lt;h2&gt;Find us online&lt;/h2&gt;
+
+<span class="cm">&lt;!--
+  Section: Our projects
+  Needs:   a picture and a GitHub link for each project
+  Shows:   our three best projects, each with a picture, a title and a link
+  Owner:   Amara
+  Updated: 28 November 2026
+--&gt;</span>
+&lt;h2&gt;Our projects&lt;/h2&gt;</code></pre>
+          <b>TODO</b> means “still to do”. Developers often add a name, so that everybody knows who will do it. The third comment is more formal. Some teams put one like it at the start of every section. If you know Python, it is like a docstring, the note at the top of a function: <b>Needs</b> is like the parameters (what goes in), and <b>Shows</b> is like what the function returns (what comes out).</li>
         <li>An image has no closing tag. Compare it with a paragraph.</li>
       </ul>
       <div class="tablewrap read"><table class="tagrow">
@@ -1482,7 +1491,7 @@ Very clever, I know.</p>
       <p class="read">These tags do not change how the page looks. They tell browsers, search engines and screen readers what each part is for.</p>
     </div>
     <div class="block" data-label="Practise">
-      <p class="read"><b>This is your real page.</b> It is saved in this browser, and you will copy it to GitHub in the GitHub stage. Use your own words. Take text from the earlier tasks if you like.</p>
+      <p class="read"><b>This is your real page.</b> It is saved in this browser, and you will copy it to GitHub in the GitHub stage (Mission&nbsp;16). Use your own words. Take text from the earlier tasks if you like.</p>
       <div class="pg full" data-pg="mypage" data-goals="mypage-html" data-tabs="html" data-files="index.html">
 <textarea class="pg-src" data-lang="html" hidden>
 <!DOCTYPE html>
@@ -1518,7 +1527,7 @@ Very clever, I know.</p>
 </html>
 </textarea>
 <textarea class="pg-src" data-lang="css" hidden>
-/* Your styles go here. You will write them in the CSS gym. */
+/* Write your styles here. One font, two or three colours, plenty of space. */
 </textarea>
 <textarea class="pg-ans" data-lang="html" hidden>
 <!DOCTYPE html>
@@ -1678,7 +1687,7 @@ Very clever, I know.</p>
 </article>
 
 <!-- ---------- CSS 1 ---------- -->
-<article class="view task" id="s-css-1" data-track="solo" data-stage="css" data-title="How CSS works" data-mins="10" data-level="revise">
+<article class="view task" id="s-css-1" data-track="solo" data-stage="css" data-title="How CSS works" data-mins="15" data-level="revise">
   <div class="wrap">
     <div class="block" data-label="Look">
       <p class="read">HTML says what things are. CSS says how they look. A CSS rule has three parts.</p>
@@ -1702,6 +1711,36 @@ Very clever, I know.</p>
       <p class="read">CSS lives in its own file, <code>style.css</code>. One line in the <code>&lt;head&gt;</code> of the HTML file, <code>index.html</code>, connects the two.</p>
       <p class="code-file">index.html</p>
 <pre class="code read"><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+      <p class="read"><b>Where does the link go?</b> Here is a whole <code>index.html</code>: the skeleton that Emmet writes in VS Code, with a title, a little content and the link in its place. The second tab is the other file, <code>style.css</code>. Click the tabs to switch between the two files.</p>
+      <div class="code-tabs">
+        <div class="code-tabbar">
+          <div class="code-tablist" role="tablist" aria-label="Two files of one page">
+            <button type="button" class="code-tab" role="tab" id="ct-css1-html-tab" aria-controls="ct-css1-html" aria-selected="true">index.html</button>
+            <button type="button" class="code-tab" role="tab" id="ct-css1-css-tab" aria-controls="ct-css1-css" aria-selected="false" tabindex="-1">style.css</button>
+          </div>
+          <span class="pen-note">The CSS goes in this file.</span>
+        </div>
+        <div class="code-pane" role="tabpanel" id="ct-css1-html" aria-labelledby="ct-css1-html-tab">
+<pre class="code marked read"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Where I study&lt;/title&gt;
+    <span class="hl-red">&lt;link rel="stylesheet" href="style.css"&gt;</span><span class="pen-note">The link goes here, in the head.<span class="pn-more">href = the name of the CSS file</span></span>
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Where I study&lt;/h1&gt;
+    &lt;p&gt;This is where I do my best thinking.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="code-pane" role="tabpanel" id="ct-css1-css" aria-labelledby="ct-css1-css-tab" hidden>
+<pre class="code marked read"><code>h1 {<span class="pen-note">All your CSS goes here, in style.css.<span class="pn-more">No HTML tags in this file.</span></span>
+  color: navy;
+}</code></pre>
+        </div>
+      </div>
     </div>
     <div class="block" data-label="Say it">
       <p class="read">Code is full of small symbols. You need their English names when you ask for help: “I think a semicolon is missing in line 3.” Choose the right name.</p>
@@ -1729,10 +1768,20 @@ Very clever, I know.</p>
         <fieldset class="q ask" data-right="2">
           <legend>What is <code>#</code> called, as in the colour <code>#14213d</code>?</legend>
           <div class="q-opts"><button type="button">Slash.</button><button type="button">Hash.</button><button type="button">Hyphen.</button></div>
-          <p class="q-why" hidden><code>#</code> is a hash. <code>/</code> is a slash. <code>-</code> is a hyphen.</p>
+          <p class="q-why" hidden><code>#</code> is a hash. <code>/</code> is a slash. <code>-</code> is a hyphen.<span class="q-more"><b>Good to know:</b> in British English, the pound sign is <code>£</code>, the sign for money. In American English, the pound sign is <code>#</code>. So in an international team, if a colleague who speaks American English says “You forgot the pound sign in line 3”, they mean <code>#</code>, not <code>£</code>. This can be a little tricky, so if you are not sure, ask: “Do you mean the hashtag symbol?”</span></p>
         </fieldset>
       </div>
-      <p class="read">To hear all the symbols, open <a href="#l-1">Say it aloud</a>. To practise typing them, open the <a href="#gym">Symbol gym</a>.</p>
+      <div class="callout gym-go read">
+        <b>Practise in the Symbol gym</b>
+        <p>The Symbol gym is a short typing game. A symbol appears and you type it, until your fingers know where every key is. When it opens:</p>
+        <ol class="steps">
+          <li><b>First, choose your keyboard</b> in the menu <b>My keyboard</b>: UK keyboard (Windows laptop or PC), Mac, British keyboard, or US keyboard. Not sure? On a Windows computer, look at the 2 key. If it has <code>"</code> on it, it is a UK keyboard. If it has <code>@</code>, it is a US keyboard.</li>
+          <li>In the menu <b>Round</b>, choose <b>Round 1: single symbols</b>.</li>
+          <li>Click <b>Start a round</b>. A symbol appears, and under it, where its key is on your keyboard. Type the symbol in the box <b>Type it here</b>.</li>
+          <li>When it is right, the next symbol comes. At the end, you see your time and your slips (mistakes). Play again and beat your time. When Round 1 feels easy, try Round 2: whole lines of code.</li>
+        </ol>
+        <p class="btnrow"><a class="btn small primary" href="#gym">Open the Symbol gym</a></p>
+      </div>
     </div>
     <div class="block" data-label="Practise">
       <p class="read">Click the <b>style.css</b> tab and write three rules.</p>
@@ -1777,6 +1826,21 @@ p {
         <p>The <code>&lt;link&gt;</code> line joins the two files. It has to stay in the head of <code>index.html</code>. Without it, the page and its styles are not linked.</p>
         <p>In these tasks the line is already written for you. On your own page, you will write it yourself. If you forget it, nothing breaks and no message appears. The page just has no styles.</p>
       </details>
+      <div class="callout careful read">
+        <b>Careful: two different links</b>
+        <p><code>&lt;link&gt;</code> and <code>&lt;a&gt;</code> both have an <code>href</code>, and people call both of them “links”. But they do very different jobs, so do not mix them up.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th></th><th><code>&lt;link&gt;</code></th><th><code>&lt;a&gt;</code>, the anchor</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What it does</th><td>Joins your page to another file, for example your CSS file. <code>rel</code> (short for relationship) says what the file is: <code>rel="stylesheet"</code> means a CSS file.</td><td>Makes a hypertext link: words that people click to go to another page.</td></tr>
+            <tr><th scope="row">Where it goes</th><td>In the <code>&lt;head&gt;</code></td><td>In the <code>&lt;body&gt;</code></td></tr>
+            <tr><th scope="row">On the page</th><td>Nothing. Nobody sees it, and there is nothing to click.</td><td>The words between the tags, usually blue and underlined</td></tr>
+            <tr><th scope="row">Closing tag</th><td>None</td><td><code>&lt;/a&gt;</code></td></tr>
+            <tr><th scope="row">Example</th><td><code class="one-line">&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td><code class="one-line">&lt;a href="cv.html"&gt;My CV&lt;/a&gt;</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>So <code>&lt;a href="style.css"&gt;</code> does not style your page. It only makes words to click. To connect your CSS, you need <code>&lt;link&gt;</code>, in the head.</p>
+      </div>
     </div>
     <div class="block" data-label="Key words">
       <dl class="keywords">
@@ -1991,17 +2055,18 @@ margin-left: 24px;</code>
 <article class="view task" id="s-css-4" data-track="solo" data-stage="css" data-title="Classes" data-mins="10" data-level="revise">
   <div class="wrap">
     <div class="block" data-label="Look">
-      <p class="read">Sometimes you want one style on some elements, but not on all of them. Give those elements a class. A class is a label.</p>
-      <p class="read">You write it in two places. First you put the label on the element, in the HTML file.</p>
+      <p class="read">Sometimes you want one style on some elements, but not on all of them. For example, your page has a list of five units, and you have already passed three of them. You want only those three in green. Give those elements a class. A class is a label.</p>
+      <p class="read">You write it in two places. First you put the label on the element, in the HTML file. <b>Put the label only on the elements that you want to change:</b> the three units out of five, or, in the code below, the sections that you want to look like cards.</p>
       <p class="code-file">index.html</p>
 <pre class="code marked read"><code>&lt;section <span class="hl">class="card"</span>&gt; … &lt;/section&gt;<span class="pen-note">The label. No dot here.</span></code></pre>
-      <p class="read">Then you say what the label means, in the CSS file.</p>
+      <p class="read">Then, in the CSS file, you write the rule that every element with this label has to follow.</p>
       <p class="code-file">style.css</p>
 <pre class="code marked read"><code><span class="hl"><span class="hl-red">.</span>card</span> {<span class="pen-note">The same label, with a dot.<span class="pn-more">The dot means: a class.</span></span>
   background-color: white;
   padding: 16px;
 }</code></pre>
       <p class="read">In HTML you write <code>class="card"</code>. In CSS you write <code>.card</code>, with a dot. One label can go on many elements.</p>
+      <p class="read"><b>The effect:</b> every element that has <code>class="card"</code> gets the style of the <code>.card</code> rule, a white background and 16 pixels of space inside. Elements without the label stay as they are. It is the same with the list of units: only the three units with the class turn green.</p>
       <p class="read"><b>Think:</b> a page has five <code>&lt;section&gt;</code> elements. Three have <code>class="card"</code>. How many get the white background?</p>
       <details class="reveal read">
         <summary>Check your answer</summary>
@@ -2134,7 +2199,7 @@ body {
 </html>
 </textarea>
 <textarea class="pg-src" data-lang="css" hidden>
-/* Your styles go here. You will write them in the CSS gym. */
+/* Write your styles here. One font, two or three colours, plenty of space. */
 </textarea>
 <textarea class="pg-ans" data-lang="css" hidden>
 body {
@@ -2170,7 +2235,7 @@ a {
         <li><label><input type="checkbox" data-save="css5-t1"><span>I can read every word easily.</span></label></li>
         <li><label><input type="checkbox" data-save="css5-t2"><span>The same font is used on the whole page.</span></label></li>
         <li><label><input type="checkbox" data-save="css5-t3"><span>There is space around the text.</span></label></li>
-        <li><label><input type="checkbox" data-save="css5-t4"><span>I showed the page to one other person.</span></label></li>
+        <li><label><input type="checkbox" data-save="css5-t4"><span>I showed the page to one other person and asked for feedback.</span></label></li>
       </ul>
     </div>
     <div class="block" data-label="Reflect">
@@ -2187,13 +2252,13 @@ a {
   <div class="wrap">
     <div class="block" data-label="Look">
       <p class="read">GitHub is a website where developers keep their code. It remembers every change, and it lets several people work on one project.</p>
-      <p class="read">Employers in technology look at GitHub profiles. Yours starts today.</p>
+      <p class="read">Employers in technology look at GitHub profiles. Yours starts today, if you want it to.</p>
     </div>
     <div class="block" data-label="For real">
       <ol class="steps read">
         <li>Go to <a href="https://github.com/signup">github.com/signup</a>.</li>
         <li>Start with your university email address. It looks like <code>firstname.surname@study.beds.ac.uk</code>. It shows GitHub that you are a student, and students can ask for free tools. The box under these steps says how.</li>
-        <li>Choose your username with care, because it goes on your CV. People do this in different ways. Some use their own name, such as <code>robin-vale</code>. Some use a nickname, but a sensible one, such as <code>robin-codes</code>. <code>pizza-destroyer-3000</code> is memorable for the wrong reasons.</li>
+        <li>Choose your username with care, because it goes on your CV. People do this in different ways. Some use their own name, such as <code>robin-vale</code>. Some use a nickname, but a sensible one, such as <code>robin-codes</code>. <code>pizza-destroyer-3000</code> might be memorable for the wrong reasons. 🙂</li>
         <li>Confirm your email address. GitHub sends you a code.</li>
         <li>Now add your personal email address, such as a Gmail or Outlook address. Click your picture at the top right, then <b class="ui">Settings</b>, then <b class="ui">Emails</b>. Type the address under “Add email address” and click <b class="ui">Add</b>. GitHub sends a message to that address. Open it and confirm the address.</li>
         <li>On the same page, under “Primary email address”, choose your personal address and click <b class="ui">Save</b>. The primary address is the one that GitHub writes to. You will not have your university address for ever, and your account should stay yours after you leave.</li>

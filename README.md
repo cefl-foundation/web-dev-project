@@ -1,4 +1,4 @@
-Link: https://monikapietruch-uob.github.io/web-dev-project-sem-1/
+Link: https://cefl-foundation.github.io/web-dev-project/
 
 # Page to Portfolio
 

@@ -382,6 +382,31 @@ function initLooks() {
   });
 }
 
+// Two files of one example, one at a time, like the tabs of an editor (How CSS works):
+//   div.code-tabs > div.code-tabbar[role=tablist] > button.code-tab[role=tab][aria-controls],
+//   then one div.code-pane[role=tabpanel] for each tab. Every pane but the first starts hidden.
+function initCodeTabs() {
+  $$('.code-tabs').forEach(box => {
+    const tabs = $$('.code-tab', box);
+    const pick = tab => tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => pick(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        pick(next);
+        next.focus();
+      });
+    });
+  });
+}
+
 function useFallback() {
   if (FALLBACK) return;
   FALLBACK = true;

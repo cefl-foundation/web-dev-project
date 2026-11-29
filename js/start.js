@@ -43,6 +43,7 @@ initGaps();
 initBoxModel();
 initDemos();
 initLooks();
+initCodeTabs();
 initTerminals();
 initWordGames();
 initRecord();
